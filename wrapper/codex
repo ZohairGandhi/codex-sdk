@@ -10,4 +10,5 @@ if [[ -z "${OPENAI_API_KEY:-}" ]]; then
   unset key
 fi
 
-exec "$sdk_dir/bin/codex" "$@"
+PATH="$sdk_dir/bin:$PATH"
+exec codex "$@"
