@@ -3,12 +3,16 @@
 # A key already set in the environment takes precedence.
 sdk_dir=$(dirname "$(dirname "$(readlink -f "$0")")")
 
-if [[ -z "${OPENAI_API_KEY:-}" ]]; then
+load_api_key() {
+  local key
   if key=$(workshopctl get-secret codex.api-key 2>/dev/null) && [[ -n "$key" ]]; then
     export OPENAI_API_KEY="$key"
   fi
-  unset key
+}
+
+if [[ ! -v OPENAI_API_KEY ]]; then
+  load_api_key
 fi
 
-PATH="$sdk_dir/bin:$PATH"
-exec codex "$@"
+export PATH="$sdk_dir/bin:$PATH"
+exec "$sdk_dir/bin/codex" "$@"
